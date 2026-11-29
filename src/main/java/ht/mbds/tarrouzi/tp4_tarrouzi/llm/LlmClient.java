@@ -18,6 +18,7 @@ import dev.langchain4j.rag.content.retriever.ContentRetriever;
 import dev.langchain4j.rag.content.retriever.EmbeddingStoreContentRetriever;
 import dev.langchain4j.rag.query.router.LanguageModelQueryRouter;
 import dev.langchain4j.rag.query.router.QueryRouter;
+import dev.langchain4j.rag.query.transformer.CompressingQueryTransformer;
 import dev.langchain4j.service.AiServices;
 import dev.langchain4j.store.embedding.EmbeddingStore;
 import dev.langchain4j.store.embedding.inmemory.InMemoryEmbeddingStore;
@@ -62,6 +63,7 @@ public class LlmClient implements Serializable {
         QueryRouter router = new LanguageModelQueryRouter(model, sources);
 
         RetrievalAugmentor augmentor = DefaultRetrievalAugmentor.builder()
+                .queryTransformer(new CompressingQueryTransformer(model))
                 .queryRouter(router)
                 .build();
 
